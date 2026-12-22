@@ -57,6 +57,7 @@ Some application functions communicate with AWS API Gateway. These functions req
 The frontend JavaScript files communicate with API endpoints for functions such as user authentication, product operations, cart operations and order management.
 
 The project includes integration with AWS API Gateway and a MySQL database.
+Since i use the school aws account the function wont work this project is just a demo that develop my experience in a web interface API communication and working with backend application
 
 ## Project Purpose
 
