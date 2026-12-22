@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        *,
+        *:before,
+        *:after {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif; /* Default font-family */
+            background-color: #f0f0f0; /* Light background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 360px; /* Adjusted max-width */
+            padding: 20px;
+            text-align: center;
+            background-color: #ffffff; /* White background */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            width: 100%;
+            padding: 20px;
+        }
+
+        form h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333333; /* Dark text */
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333333;
+            text-align: left;
+        }
+
+        input {
+            height: 40px;
+            width: 100%;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            padding: 0 10px;
+            font-size: 14px;
+            font-weight: 300;
+            color: #333333;
+        }
+
+        ::placeholder {
+            color: #aaaaaa;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: black; /* Primary button color */
+            color: #ffffff;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: black; /* Darker shade for hover */
+        }
+
+        .signup-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="loginForm">
+            <h3>Login</h3>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" placeholder="Your Email" id="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" placeholder="Password" id="password" required>
+            </div>
+
+            <button type="submit">Log In</button>
+
+            <p class="signup-link">Don't have an account? <a href="register.html">Sign up</a></p>
+        </form>
+    </div>
+    <script src="authentication.js"></script> <!-- Link to JavaScript file -->
+</body>
+</html>

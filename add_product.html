@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - ShopSpree</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            width: 100%;
+            background-color: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .navbar a {
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .navbar a:hover {
+            background-color: white;
+            color: #ffffff;
+        }
+        .navbar .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-right: auto;
+            padding-left: 20px;
+        }
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 20px;
+            width: 400px;
+        }
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-container input[type="text"],
+        .form-container input[type="number"],
+        .form-container textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .form-container button {
+            background-color: #ffcc00;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #e6b800;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <span class="title">ShopSpree</span>
+        <a href="shopspree.html">Home</a>
+        <a href="about_us.html">About</a>
+        <a href="add_product.html">Add Product</a>
+    </div>
+
+    <div class="form-container">
+        <h2>Add Product</h2>
+        <form id="addProductForm">
+            <label for="name">Product Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="image">Product Image URL:</label>
+            <input type="text" id="image" name="image" required>
+
+            <label for="description">Product Description:</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+
+            <label for="price">Product Price:</label>
+            <input type="number" id="price" name="price" step="0.01" required>
+
+            <button type="button" onclick="addProductData()">Add Product</button>
+        </form>
+    </div>
+
+    <script>
+        // Check login status
+        if (sessionStorage.getItem('loggedIn') !== 'true') {
+            // If not logged in, redirect to login page
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <script>
+        function addProductData() {
+            // Retrieve input values from form fields
+            var name = document.getElementById('name').value;
+            var image = document.getElementById('image').value;
+            var description = document.getElementById('description').value;
+            var price = document.getElementById('price').value;
+
+            // Check if any field is empty
+            if (!name || !image || !description || !price) {
+                alert("You must fill out all fields.");
+                return; // Stop further execution
+            }
+
+            // Create a new object to store the product data
+            var product = {
+                name: name,
+                image: image,
+                description: description,
+                price: price
+            };
+
+            // Send request to add product
+            var request = new XMLHttpRequest();
+            request.open("POST", "https://siq7nyg2h5.execute-api.us-east-1.amazonaws.com/product", true);
+            request.setRequestHeader("Content-Type", "application/json");
+
+            // Define the onload callback function to handle the response from the server
+            request.onload = function() {
+                if (request.status >= 200 && request.status < 300) {
+                    alert("Product added successfully!");
+                    // Redirect to homepage after successful addition
+                    window.location.href = "shopspree.html";
+                } else {
+                    alert("Failed to add product: " + request.statusText);
+                }
+            };
+
+            // Define the onerror callback function to handle network errors
+            request.onerror = function() {
+                alert("Network error. Please check your connection and try again.");
+            };
+
+            request.send(JSON.stringify(product));
+        }
+    </script>
+</body>
+</html>
